@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина и оформление заказа — ЗооМир</title>
+  <meta name="description" content="Корзина интернет-магазина «ЗооМир»: изменение количества, промокод, расчёт доставки и пошаговое оформление заказа.">
+  <link rel="canonical" href="cart.html">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <!--@sprite-->
+  <!--@header:cart-->
+
+  <main id="main">
+
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li><span aria-current="page">Корзина</span></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow">Заказ</p>
+        <h1 class="page-head__title">Корзина</h1>
+        <p class="page-head__text">
+          Проверьте состав заказа, количество и способ получения.
+          Цены и наличие сохраняются за вами на 30 минут.
+        </p>
+      </div>
+
+      <ol class="steps" aria-label="Этапы оформления">
+        <li class="is-active">Корзина</li>
+        <li>Данные получателя</li>
+        <li>Готово</li>
+      </ol>
+    </div>
+
+    <section class="section section--tight" aria-label="Состав заказа">
+      <div class="container">
+
+        <!-- Пустая корзина -->
+        <div class="empty-state is-hidden" data-cart-empty>
+          <span class="empty-state__icon">
+            <svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-cart"></use></svg>
+          </span>
+          <h2 class="empty-state__title">Корзина пока пуста</h2>
+          <p class="empty-state__text">
+            Добавьте товары из каталога — мы сохраним их, даже если вы закроете страницу.
+          </p>
+          <a class="btn btn--primary btn--lg" href="catalog.html">Перейти в каталог</a>
+        </div>
+
+        <!-- Заполненная корзина -->
+        <div class="cart-layout" data-cart-layout>
+
+          <div class="cart-list" data-cart-filled>
+            <div class="cart-list__head">
+              <h2>Товары в заказе</h2>
+              <button class="cart-item__remove" type="button" data-cart-clear>Очистить корзину</button>
+            </div>
+            <div data-cart-items></div>
+          </div>
+
+          <aside class="cart-summary" aria-label="Итоги заказа">
+            <h2 class="cart-summary__title">Итого</h2>
+
+            <div class="summary-row">
+              <span>Товаров (<span data-cart-total-count>0</span>)</span>
+              <span data-sum-subtotal>0 BYN</span>
+            </div>
+
+            <div class="summary-row summary-row--discount" data-sum-discount-row hidden>
+              <span>Скидка <span data-sum-promo-title></span></span>
+              <span data-sum-discount>0 BYN</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Доставка</span>
+              <span data-sum-delivery>—</span>
+            </div>
+
+            <div class="summary-row summary-row--total">
+              <span>К оплате</span>
+              <span data-sum-total>0 BYN</span>
+            </div>
+
+            <p class="cart-summary__note" data-delivery-hint></p>
+
+            <form class="promo-form" data-promo-form>
+              <label class="visually-hidden" for="promo-code">Промокод</label>
+              <input class="promo-form__input" id="promo-code" type="text" name="promo"
+                     placeholder="Промокод" autocomplete="off" maxlength="12">
+              <button class="btn btn--outline btn--sm" type="submit">Применить</button>
+            </form>
+
+            <p class="cart-summary__note" data-promo-applied hidden>
+              Применён промокод <b data-promo-code></b>.
+              <button class="cart-item__remove" type="button" data-promo-remove>Отменить</button>
+            </p>
+
+            <a class="btn btn--primary btn--block btn--lg" href="#checkout" data-goto-checkout>
+              Перейти к оформлению
+            </a>
+
+            <p class="cart-summary__note">
+              Оплата и отправка заказа на этом сайте не выполняются: проект учебный,
+              заказ оформляется в демонстрационном режиме.
+            </p>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ Оформление ============ -->
+    <section class="section section--tint" id="checkout" aria-labelledby="checkout-title" data-checkout-block>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Шаг 2</p>
+            <h2 class="section__title" id="checkout-title">Данные получателя</h2>
+            <p class="section__subtitle">
+              Заполните контакты и способ получения. Поля со звёздочкой обязательны.
+            </p>
+          </div>
+        </div>
+
+        <div class="cart-layout">
+          <form class="contact-card form" data-checkout-form novalidate>
+            <div class="form__row">
+              <div class="field" data-field>
+                <label class="field__label" for="co-name">Имя и фамилия <span>*</span></label>
+                <input class="field__input" id="co-name" name="name" type="text"
+                       autocomplete="name" required data-validate="name"
+                       aria-describedby="co-name-err">
+                <span class="field__error" id="co-name-err" data-error></span>
+              </div>
+              <div class="field" data-field>
+                <label class="field__label" for="co-phone">Телефон <span>*</span></label>
+                <input class="field__input" id="co-phone" name="phone" type="tel"
+                       placeholder="+375 (29) 123-45-67" autocomplete="tel"
+                       required data-validate="phone" aria-describedby="co-phone-err">
+                <span class="field__error" id="co-phone-err" data-error></span>
+              </div>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="co-email">Электронная почта <span>*</span></label>
+              <input class="field__input" id="co-email" name="email" type="email"
+                     autocomplete="email" required data-validate="email"
+                     aria-describedby="co-email-err">
+              <span class="field__error" id="co-email-err" data-error></span>
+              <span class="field__hint">На неё придёт подтверждение заказа.</span>
+            </div>
+
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend class="field__label">Способ получения</legend>
+
+              <label class="field--check" style="margin-bottom:10px">
+                <input type="radio" name="delivery" value="courier" data-delivery-option checked>
+                <span>
+                  <b>Курьером по Минску</b> — 5,90 BYN, бесплатно от 70 BYN.
+                  Доставка в день заказа при оформлении до 18:00.
+                </span>
+              </label>
+
+              <label class="field--check">
+                <input type="radio" name="delivery" value="pickup" data-delivery-option>
+                <span>
+                  <b>Самовывоз</b> — бесплатно, пр-т Независимости, 44.
+                  Заказ готов к выдаче через 2 часа.
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="field" data-field data-address-block>
+              <label class="field__label" for="co-address">Адрес доставки <span>*</span></label>
+              <input class="field__input" id="co-address" name="address" type="text"
+                     placeholder="Улица, дом, квартира, подъезд"
+                     autocomplete="street-address" required data-validate="address"
+                     aria-describedby="co-address-err">
+              <span class="field__error" id="co-address-err" data-error></span>
+            </div>
+
+            <div class="field is-hidden" data-pickup-block>
+              <span class="field__label">Магазин самовывоза</span>
+              <p class="field__hint">
+                Пр-т Независимости, 44 — ежедневно 9:00–21:00.
+                Заказ хранится 3 дня, при себе нужен номер заказа.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="co-comment">Комментарий к заказу</label>
+              <textarea class="field__textarea" id="co-comment" name="comment"
+                        placeholder="Домофон, этаж, удобное время звонка"></textarea>
+            </div>
+
+            <label class="field--check">
+              <input type="checkbox" name="agree" value="1" required data-validate="agree">
+              <span>
+                Согласен с <a href="delivery.html#privacy">политикой обработки данных</a>
+                и условиями доставки. <span aria-hidden="true">*</span>
+              </span>
+            </label>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">
+              Подтвердить заказ
+            </button>
+
+            <p class="field__hint">
+              Нажимая кнопку, вы подтверждаете демонстрационный характер сайта:
+              оплата не списывается, курьер не выедет.
+            </p>
+          </form>
+
+          <aside class="cart-summary" aria-label="Повторно итоги">
+            <h2 class="cart-summary__title">К оплате</h2>
+            <div class="summary-row">
+              <span>Товары</span>
+              <span data-sum-subtotal>0 BYN</span>
+            </div>
+            <div class="summary-row summary-row--discount" data-sum-discount-row hidden>
+              <span>Скидка</span>
+              <span data-sum-discount>0 BYN</span>
+            </div>
+            <div class="summary-row">
+              <span>Доставка</span>
+              <span data-sum-delivery>—</span>
+            </div>
+            <div class="summary-row summary-row--total">
+              <span>Итого</span>
+              <span data-sum-total>0 BYN</span>
+            </div>
+            <p class="cart-summary__note" data-delivery-hint></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Успешное оформление ============ -->
+    <section class="section" aria-labelledby="success-title" data-order-success hidden>
+      <div class="container">
+        <div class="order-success">
+          <span class="order-success__icon">
+            <svg class="i" width="34" height="34" aria-hidden="true"><use href="#i-check"></use></svg>
+          </span>
+          <h2 class="order-success__title" id="success-title">Заказ оформлен</h2>
+          <p class="order-success__number">
+            Номер заказа: <b data-order-number>ZM-000000-0000</b>
+          </p>
+          <p class="order-success__text">
+            Сумма к оплате — <b data-order-total>0 BYN</b>. Мы позвоним в течение 15 минут,
+            чтобы подтвердить адрес и время доставки. Это демонстрационный заказ: деньги
+            не списываются, доставка не выполняется.
+          </p>
+          <div class="promo-banner__actions">
+            <a class="btn btn--primary" href="catalog.html">Вернуться в каталог</a>
+            <a class="btn btn--outline" href="contacts.html">Связаться с нами</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!--@footer-->
+
+  <script src="assets/libs/jquery-3.7.1.min.js"></script>
+  <script src="data/catalog-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

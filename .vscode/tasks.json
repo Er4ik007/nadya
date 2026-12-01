@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Сайт: запустить локальный сервер",
+      "detail": "Поднимает http://localhost:8080/ и открывает браузер. Ничего устанавливать не нужно.",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tools\\serve.ps1",
+        "-Port",
+        "8080",
+        "-Open"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": false
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Сайт: открыть в браузере",
+      "detail": "Открывает уже запущенный сервер (если вкладку закрыли).",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Start-Process 'http://localhost:8080/'"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Сайт: проверить ссылки и разметку",
+      "detail": "Быстрая проверка: все внутренние ссылки ведут на существующие файлы.",
+      "type": "shell",
+      "command": "node",
+      "args": ["${workspaceFolder}\\tools\\check-links.mjs"],
+      "problemMatcher": []
+    }
+  ]
+}

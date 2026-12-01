@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — адреса магазинов «ЗооМир» в Минске</title>
+  <meta name="description" content="Контакты сети зоомагазинов «ЗооМир»: шесть магазинов в Минске, телефон +375 (29) 123-45-67, почта info@zoomir.example, график работы 9:00–21:00, отдел доставки и форма обратной связи.">
+  <link rel="canonical" href="contacts.html">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Контакты «ЗооМир» — шесть магазинов в Минске">
+  <meta property="og:description" content="Адреса магазинов, телефон, почта и график работы. Доставка по Минску за 2 часа, по Беларуси — 1–2 дня.">
+  <meta property="og:image" content="assets/img/pages/contacts-shop.jpg">
+  <meta property="og:locale" content="ru_BY">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <!--@sprite-->
+  <!--@header:contacts-->
+
+  <main id="main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol class="breadcrumbs__list">
+          <li><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li aria-current="page">Контакты</li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="page-head">
+      <div class="container">
+        <h1 class="page-head__title">Контакты</h1>
+        <p class="page-head__text">
+          Шесть магазинов в Минске, доставка по всей Беларуси и поддержка каждый день
+          с 9:00 до 21:00. Позвоните, напишите или загляните в шоурум — поможем выбрать
+          корм и расскажем, как ухаживать за питомцем.
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= Связаться ================= -->
+    <section class="section" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="contacts-layout">
+
+          <div class="contact-card">
+            <h2 class="contact-card__title" id="contacts-title">Как с нами связаться</h2>
+            <ul class="info-list">
+              <li class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg class="i" width="22" height="22"><use href="#i-pin"></use></svg>
+                </span>
+                <div>
+                  <span class="info-item__label">Главный магазин и шоурум</span>
+                  <span class="info-item__value">Минск, пр-т Независимости, 44, 2-й этаж</span>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg class="i" width="22" height="22"><use href="#i-phone"></use></svg>
+                </span>
+                <div>
+                  <span class="info-item__label">Телефон</span>
+                  <span class="info-item__value"><a href="tel:+375291234567">+375 (29) 123-45-67</a></span>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg class="i" width="22" height="22"><use href="#i-mail"></use></svg>
+                </span>
+                <div>
+                  <span class="info-item__label">Электронная почта</span>
+                  <span class="info-item__value"><a href="mailto:info@zoomir.example">info@zoomir.example</a></span>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg class="i" width="22" height="22"><use href="#i-clock"></use></svg>
+                </span>
+                <div>
+                  <span class="info-item__label">График работы</span>
+                  <span class="info-item__value">Ежедневно 9:00–21:00, без обеденного перерыва</span>
+                </div>
+              </li>
+              <li class="info-item">
+                <span class="info-item__icon" aria-hidden="true">
+                  <svg class="i" width="22" height="22"><use href="#i-truck"></use></svg>
+                </span>
+                <div>
+                  <span class="info-item__label">Отдел доставки: по Минску за 2 часа, по Беларуси 1–2 дня</span>
+                  <span class="info-item__value"><a href="tel:+375291234567">+375 (29) 123-45-67</a>, доб. 2</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h2 class="contact-card__title">Написать нам</h2>
+            <form class="form contact-form" data-contact-form novalidate>
+              <div class="form__row">
+                <div class="field" data-field>
+                  <label class="field__label" for="c-name">Имя <span>*</span></label>
+                  <input class="field__input" id="c-name" name="name" type="text" required
+                         data-validate="name" aria-describedby="c-name-err"
+                         placeholder="Как к вам обращаться" autocomplete="name">
+                  <span class="field__error" id="c-name-err" data-error>Укажите имя</span>
+                </div>
+                <div class="field" data-field>
+                  <label class="field__label" for="c-phone">Телефон <span>*</span></label>
+                  <input class="field__input" id="c-phone" name="phone" type="tel" required
+                         data-validate="phone" aria-describedby="c-phone-err"
+                         placeholder="+375 (29) 000-00-00" autocomplete="tel">
+                  <span class="field__error" id="c-phone-err" data-error>Укажите телефон в формате +375 (29) 000-00-00</span>
+                </div>
+              </div>
+
+              <div class="field" data-field>
+                <label class="field__label" for="c-email">Электронная почта <span>*</span></label>
+                <input class="field__input" id="c-email" name="email" type="email" required
+                       data-validate="email" aria-describedby="c-email-err"
+                       placeholder="name@example.com" autocomplete="email">
+                <span class="field__error" id="c-email-err" data-error>Укажите корректный адрес почты</span>
+              </div>
+
+              <div class="field" data-field>
+                <label class="field__label" for="c-topic">Тема обращения</label>
+                <select class="field__select" id="c-topic" name="topic">
+                  <option value="order">Вопрос по заказу</option>
+                  <option value="delivery">Доставка и самовывоз</option>
+                  <option value="vet">Консультация ветеринара</option>
+                  <option value="other">Сотрудничество и другое</option>
+                </select>
+              </div>
+
+              <div class="field" data-field>
+                <label class="field__label" for="c-message">Сообщение <span>*</span></label>
+                <textarea class="field__textarea" id="c-message" name="message" rows="5" required
+                          data-validate="message" minlength="20" aria-describedby="c-message-err c-message-hint"
+                          placeholder="Опишите ситуацию: номер заказа, кличка, вид и возраст питомца"></textarea>
+                <span class="field__hint" id="c-message-hint">Не менее 20 символов. Отвечаем в течение рабочего дня.</span>
+                <span class="field__error" id="c-message-err" data-error>Напишите сообщение не короче 20 символов</span>
+              </div>
+
+              <label class="field--check">
+                <input type="checkbox" name="agree" required data-validate="agree">
+                <span>
+                  Согласен с <a href="delivery.html#privacy">политикой обработки персональных данных</a>
+                  и получением ответа на указанную почту
+                </span>
+              </label>
+
+              <button class="btn btn--primary btn--block" type="submit">Отправить сообщение</button>
+              <div class="form__status" data-form-status role="status"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Схема проезда ================= -->
+    <section class="section section--tint" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Как добраться</p>
+            <h2 class="section__title" id="map-title">Схема проезда</h2>
+            <p class="section__subtitle">
+              Главный магазин и шоурум — пр-т Независимости, 44, вход со стороны двора.
+              Пять минут от метро «Площадь Якуба Коласа», парковка на 12 мест.
+            </p>
+          </div>
+        </div>
+
+        <figure class="map-figure">
+          <svg viewBox="0 0 800 420" role="img" aria-labelledby="map-svg-title map-svg-desc">
+            <title id="map-svg-title">Схема проезда к магазину «ЗооМир» на проспекте Независимости, 44</title>
+            <desc id="map-svg-desc">Схематичная карта: проспект Независимости пересекают улицы Кальварийская и Богдановича, справа протекает река Свислочь. Красный маркер — магазин «ЗооМир», рядом обозначена парковка.</desc>
+
+            <rect width="800" height="420" fill="#FBF3EF"/>
+
+            <!-- Парки -->
+            <rect x="30" y="40" width="96" height="92" rx="16" fill="#EAF6EE"/>
+            <circle cx="56" cy="72" r="11" fill="#D6EBDD"/>
+            <circle cx="86" cy="96" r="14" fill="#D6EBDD"/>
+            <circle cx="108" cy="66" r="9" fill="#D6EBDD"/>
+            <rect x="600" y="300" width="80" height="84" rx="16" fill="#EAF6EE"/>
+            <circle cx="626" cy="330" r="10" fill="#D6EBDD"/>
+            <circle cx="652" cy="356" r="13" fill="#D6EBDD"/>
+
+            <!-- Река Свислочь -->
+            <path d="M706 0C690 70 722 130 704 196C688 262 716 330 702 420"
+                  fill="none" stroke="#CFE3EC" stroke-width="30" stroke-linecap="round"/>
+            <text x="752" y="300" transform="rotate(-90 752 300)" text-anchor="middle"
+                  font-size="12" fill="#7FA6B8" letter-spacing="0.08em">р. Свислочь</text>
+
+            <!-- Улицы -->
+            <rect x="140" y="0" width="44" height="420" fill="#FFFFFF" stroke="#EADFDB"/>
+            <rect x="536" y="0" width="36" height="420" fill="#FFFFFF" stroke="#EADFDB"/>
+            <rect x="0" y="188" width="800" height="56" fill="#FFFFFF" stroke="#EADFDB"/>
+            <line x1="0" y1="216" x2="800" y2="216" stroke="#F7B9BD" stroke-width="2"
+                  stroke-dasharray="14 10"/>
+            <text x="46" y="222" font-size="12" fill="#8C7A75" paint-order="stroke"
+                  stroke="#FFFFFF" stroke-width="3">пр-т Независимости</text>
+            <text x="162" y="112" transform="rotate(-90 162 112)" text-anchor="middle"
+                  font-size="11" fill="#8C7A75" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">ул. Кальварийская</text>
+            <text x="554" y="360" transform="rotate(-90 554 360)" text-anchor="middle"
+                  font-size="11" fill="#8C7A75" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">ул. Богдановича</text>
+
+            <!-- Кварталы -->
+            <rect x="36" y="150" width="90" height="28" rx="6" fill="#EFE3DD"/>
+            <rect x="36" y="268" width="90" height="52" rx="6" fill="#EFE3DD"/>
+            <rect x="200" y="52" width="96" height="56" rx="6" fill="#EFE3DD"/>
+            <rect x="312" y="52" width="88" height="52" rx="6" fill="#EFE3DD"/>
+            <rect x="416" y="52" width="96" height="60" rx="6" fill="#EFE3DD"/>
+            <rect x="588" y="52" width="92" height="64" rx="6" fill="#EFE3DD"/>
+            <rect x="588" y="150" width="92" height="28" rx="6" fill="#EFE3DD"/>
+            <rect x="196" y="268" width="72" height="44" rx="6" fill="#EFE3DD"/>
+            <rect x="294" y="290" width="62" height="40" rx="6" fill="#EFE3DD"/>
+            <rect x="600" y="264" width="80" height="24" rx="6" fill="#EFE3DD"/>
+
+            <!-- Парковка -->
+            <rect x="380" y="264" width="110" height="66" rx="10" fill="#FDF3E4" stroke="#D9A566"/>
+            <text x="435" y="302" text-anchor="middle" font-size="26" font-weight="700" fill="#A86200">P</text>
+            <text x="435" y="320" text-anchor="middle" font-size="11" fill="#A86200">Парковка</text>
+
+            <!-- Магазин -->
+            <path d="M300 166c-14.4 0-26 11.6-26 26 0 18.2 26 41 26 41s26-22.8 26-41c0-14.4-11.6-26-26-26z" fill="#C1121F"/>
+            <circle cx="300" cy="192" r="9" fill="#FFFFFF"/>
+            <rect x="330" y="150" width="170" height="54" rx="12" fill="#FFFFFF" stroke="#F7B9BD"/>
+            <text x="346" y="174" font-size="15" font-weight="700" fill="#A4161A">ЗооМир</text>
+            <text x="346" y="193" font-size="11" fill="#6E5C58">пр-т Независимости, 44</text>
+
+            <!-- Масштаб -->
+            <line x1="36" y1="392" x2="126" y2="392" stroke="#A89691" stroke-width="2"/>
+            <line x1="36" y1="386" x2="36" y2="398" stroke="#A89691" stroke-width="2"/>
+            <line x1="126" y1="386" x2="126" y2="398" stroke="#A89691" stroke-width="2"/>
+            <text x="36" y="382" font-size="10" fill="#8C7A75">100 м</text>
+          </svg>
+
+          <figcaption class="map-figure__legend">
+            <span><span class="map-figure__dot" aria-hidden="true"></span> Магазин «ЗооМир» и шоурум</span>
+            <span><span class="map-figure__dot map-figure__dot--alt" aria-hidden="true"></span> Парковка и остановка транспорта</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= Магазины ================= -->
+    <section class="section" aria-labelledby="shops-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Адреса</p>
+            <h2 class="section__title" id="shops-title">Магазины сети</h2>
+            <p class="section__subtitle">
+              Шесть точек в Минске работают с 2015 года по одному графику. В каждом магазине
+              можно забрать заказ, оформленный на сайте, и получить консультацию ветеринара.
+            </p>
+          </div>
+          <a class="section__link" href="delivery.html">
+            Доставка и самовывоз
+            <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="shop-card">
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» на Независимости</h3>
+            <p class="shop-item__text">пр-т Независимости, 44, 2-й этаж<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Метро «Площадь Якуба Коласа», парковка у входа
+            </p>
+          </article>
+
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» на Кальварийской</h3>
+            <p class="shop-item__text">ул. Кальварийская, 17, 1-й этаж<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Метро «Фрунзенская», бесплатная парковка на 8 мест
+            </p>
+          </article>
+
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» на Победителей</h3>
+            <p class="shop-item__text">пр-т Победителей, 106, вход с улицы<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Остановка «Дворец водного спорта», парковка во дворе
+            </p>
+          </article>
+
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» на Притыцкого</h3>
+            <p class="shop-item__text">ул. Притыцкого, 29, 1-й этаж<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Метро «Кунцевщина», парковка на 12 мест
+            </p>
+          </article>
+
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» в «Арена-Сити»</h3>
+            <p class="shop-item__text">ТЦ «Арена-Сити», пр-т Победителей, 84, 1-й этаж<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Парковка ТЦ, первые 3 часа бесплатно
+            </p>
+          </article>
+
+          <article class="shop-item">
+            <h3 class="shop-item__title">«ЗооМир» на Гурского</h3>
+            <p class="shop-item__text">ул. Гурского, 30, вход со стороны бульвара<br>Ежедневно 9:00–21:00</p>
+            <p class="shop-item__meta">
+              <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Остановка «Гурского», бесплатная парковка у магазина
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Реквизиты ================= -->
+    <section class="section section--tint" aria-labelledby="requisites-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Документы</p>
+            <h2 class="section__title" id="requisites-title">Реквизиты</h2>
+            <p class="section__subtitle">
+              Данные организации для договоров, счетов и обращений. Копии свидетельства
+              о регистрации и сертификатов предоставляются по запросу на почту.
+            </p>
+          </div>
+        </div>
+
+        <dl class="requisites">
+          <div>
+            <dt>УНП</dt>
+            <dd>191234567</dd>
+          </div>
+          <div>
+            <dt>Юридический адрес</dt>
+            <dd>220013, Минск, пр-т Независимости, 44, пом. 2</dd>
+          </div>
+          <div>
+            <dt>Банк</dt>
+            <dd>ОАО «БПС-Сбербанк», ЦБУ № 3, Минск</dd>
+          </div>
+          <div>
+            <dt>Расчётный счёт</dt>
+            <dd>BY12 BPSB 3012 3456 7890 1234 5678</dd>
+          </div>
+          <div>
+            <dt>Директор</dt>
+            <dd>Ковалёв Сергей Петрович</dd>
+          </div>
+          <div>
+            <dt>Режим работы</dt>
+            <dd>Ежедневно 9:00–21:00</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!--@footer-->
+
+  <script src="assets/libs/jquery-3.7.1.min.js"></script>
+  <script src="data/catalog-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

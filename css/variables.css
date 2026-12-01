@@ -1,0 +1,93 @@
+/* ============================================================
+   variables.css — токены дизайн-системы
+   Красная палитра + тёплые нейтральные тона.
+   Все значения собраны в одном месте: смена темы — правка файла.
+   ============================================================ */
+
+:root {
+  /* --- Бренд: красный --- */
+  --red-950: #4E0A0D;
+  --red-900: #6B0F14;
+  --red-800: #86131A;
+  --red-700: #A4161A;
+  --red-600: #C1121F;  /* основной акцент */
+  --red-500: #E02B34;
+  --red-400: #F0525A;
+  --red-200: #F7B9BD;
+  --red-100: #FBDCDE;
+  --red-50:  #FDEDEE;
+
+  /* --- Акцент второго порядка: тёплый песочный --- */
+  --cream-100: #FFF6EA;
+  --cream-200: #FBE9D2;
+  --sand-400: #D9A566;
+
+  /* --- Нейтральные --- */
+  --ink-900: #1C1413;  /* основной текст */
+  --ink-700: #3D302E;
+  --ink-500: #6E5C58;  /* второстепенный текст */
+  --ink-400: #8C7A75;
+  --ink-300: #A89691;
+  --line-200: #EADFDB;  /* границы */
+  --line-100: #F4ECE9;
+  --surface: #FFFFFF;
+  --bg: #FFFCFA;        /* тёплый белый фон страницы */
+  --bg-alt: #FBF3EF;    /* чередующиеся секции */
+
+  /* --- Служебные --- */
+  --green-600: #2E7D4F;
+  --green-50: #EAF6EE;
+  --amber-600: #A86200;
+  --amber-50: #FDF3E4;
+
+  /* --- Типографика --- */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Semibold", "Segoe UI",
+                  system-ui, Georgia, serif;
+  --fs-xs: 0.75rem;    /* 12 */
+  --fs-sm: 0.8125rem;  /* 13 */
+  --fs-base: 0.9375rem;/* 15 */
+  --fs-md: 1rem;       /* 16 */
+  --fs-lg: 1.125rem;   /* 18 */
+  --fs-xl: 1.375rem;   /* 22 */
+  --fs-2xl: 1.75rem;   /* 28 */
+  --fs-3xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-4xl: clamp(2.125rem, 1.3rem + 3.2vw, 3.5rem);
+  --lh-tight: 1.15;
+  --lh-base: 1.6;
+
+  /* --- Сетка и ритм --- */
+  --container: 1240px;
+  --gutter: 20px;
+  --section-y: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  --gap: 16px;
+  --gap-lg: 24px;
+
+  /* --- Радиусы --- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* --- Тени --- */
+  --sh-xs: 0 1px 2px rgba(28, 20, 19, 0.06);
+  --sh-sm: 0 2px 8px rgba(28, 20, 19, 0.06);
+  --sh-md: 0 10px 30px rgba(28, 20, 19, 0.08);
+  --sh-lg: 0 20px 50px rgba(28, 20, 19, 0.12);
+  --sh-red: 0 10px 24px rgba(193, 18, 31, 0.22);
+
+  /* --- Движение --- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+
+  /* --- Слои --- */
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

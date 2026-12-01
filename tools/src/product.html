@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка товара — ЗооМир</title>
+  <meta name="description" content="Подробное описание товара, характеристики, отзывы и наличие в сети зоомагазинов «ЗооМир».">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json" id="product-jsonld">{}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <!--@sprite-->
+  <!--@header:catalog-->
+
+  <main id="main">
+
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li><a class="breadcrumbs__link" href="catalog.html">Каталог</a></li>
+          <li><a class="breadcrumbs__link" href="catalog.html" data-category-link>Раздел</a></li>
+          <li><span aria-current="page" data-product-crumb>Товар</span></li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="section section--tight">
+      <div class="container">
+
+        <!-- Товар не найден -->
+        <div class="empty-state is-hidden" data-product-notfound>
+          <span class="empty-state__icon">
+            <svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-alert"></use></svg>
+          </span>
+          <h2 class="empty-state__title">Товар не найден</h2>
+          <p class="empty-state__text">
+            Возможно, ссылка устарела или товар снят с продажи. Посмотрите похожие
+            позиции в каталоге — там больше двадцати товаров в наличии.
+          </p>
+          <a class="btn btn--primary btn--lg" href="catalog.html">Перейти в каталог</a>
+        </div>
+
+        <!-- Скелетон до загрузки данных -->
+        <div class="grid grid--2" data-product-skeleton aria-hidden="true">
+          <div class="skeleton" style="aspect-ratio:1/1"></div>
+          <div class="stack">
+            <div class="skeleton" style="height:28px;width:40%"></div>
+            <div class="skeleton" style="height:44px"></div>
+            <div class="skeleton" style="height:120px"></div>
+            <div class="skeleton" style="height:56px;width:60%"></div>
+          </div>
+        </div>
+
+        <!-- Карточка товара -->
+        <div class="is-hidden" data-product-root>
+          <div class="product-layout">
+
+            <div class="gallery">
+              <div class="gallery__main">
+                <img src="assets/svg/product-placeholder.svg" alt="" width="800" height="800" data-gallery-main>
+              </div>
+              <div class="gallery__thumbs" data-gallery-thumbs></div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-info__brand" data-p-brand>Бренд</span>
+              <h1 class="product-info__title" data-p-title>Название товара</h1>
+
+              <div class="product-info__meta">
+                <span class="rating" data-p-rating></span>
+                <span>Артикул: <b data-p-sku>—</b></span>
+                <span class="badge" data-p-stock>В наличии</span>
+              </div>
+
+              <div class="product-info__price">
+                <span class="price" data-p-price>0 BYN</span>
+                <span class="price__old is-hidden" data-p-old>0 BYN</span>
+                <span class="badge badge--sale is-hidden" data-p-discount>−0%</span>
+              </div>
+
+              <p class="product-info__short" data-p-short></p>
+
+              <div class="product-info__buy" data-product-buy>
+                <input type="hidden" data-product-id>
+                <div class="qty">
+                  <button class="qty__btn" type="button" data-qty-minus aria-label="Уменьшить количество">
+                    <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-minus"></use></svg>
+                  </button>
+                  <input class="qty__input" type="text" inputmode="numeric" value="1"
+                         data-qty-input aria-label="Количество">
+                  <button class="qty__btn" type="button" data-qty-plus aria-label="Увеличить количество">
+                    <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  </button>
+                </div>
+                <button class="btn btn--primary btn--lg" type="button" data-add-to-cart>
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-cart"></use></svg>
+                  <span>В корзину</span>
+                </button>
+                <button class="product-card__fav" type="button" data-product-fav
+                        aria-label="Добавить в избранное" aria-pressed="false">
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-heart"></use></svg>
+                </button>
+              </div>
+
+              <ul class="product-info__extra">
+                <li>
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-truck"></use></svg>
+                  Доставка по Минску за 2 часа, по Беларуси — 1–2 дня
+                </li>
+                <li>
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  Сертификат соответствия на каждую партию
+                </li>
+                <li>
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-return"></use></svg>
+                  Обмен и возврат в течение 14 дней
+                </li>
+                <li>
+                  <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-pill"></use></svg>
+                  Бесплатная консультация ветеринара по телефону
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ============ Вкладки ============ -->
+          <div class="tabs" data-tabs>
+            <ul class="tabs__list" role="tablist">
+              <li role="presentation">
+                <button class="tab" type="button" role="tab" id="tab-desc"
+                        data-tab="desc" aria-selected="true" aria-controls="panel-desc">
+                  Описание
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="tab" type="button" role="tab" id="tab-specs"
+                        data-tab="specs" aria-selected="false" aria-controls="panel-specs">
+                  Характеристики
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="tab" type="button" role="tab" id="tab-reviews"
+                        data-tab="reviews" aria-selected="false" aria-controls="panel-reviews">
+                  Отзывы <span class="tab__count" data-reviews-count>0</span>
+                </button>
+              </li>
+              <li role="presentation">
+                <button class="tab" type="button" role="tab" id="tab-delivery"
+                        data-tab="delivery" aria-selected="false" aria-controls="panel-delivery">
+                  Доставка
+                </button>
+              </li>
+            </ul>
+
+            <div class="tabpanel" id="panel-desc" role="tabpanel" aria-labelledby="tab-desc" data-tab-panel="desc">
+              <div class="grid grid--2">
+                <div data-description>
+                  <p class="muted">Загрузка описания…</p>
+                </div>
+                <div>
+                  <table class="specs">
+                    <caption>Коротко о товаре</caption>
+                    <tbody data-specs></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabpanel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs"
+                 data-tab-panel="specs" hidden>
+              <table class="specs">
+                <caption>Все характеристики</caption>
+                <tbody data-specs-full></tbody>
+              </table>
+            </div>
+
+            <div class="tabpanel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews"
+                 data-tab-panel="reviews" hidden>
+              <div class="review-list" data-reviews></div>
+
+              <form class="review-form form" data-review-form novalidate>
+                <h3 class="review-form__title">Оставить отзыв</h3>
+                <div class="form__row">
+                  <div class="field" data-field>
+                    <label class="field__label" for="rev-name">Имя <span>*</span></label>
+                    <input class="field__input" id="rev-name" name="name" type="text"
+                           required data-validate="name" aria-describedby="rev-name-err">
+                    <span class="field__error" id="rev-name-err" data-error></span>
+                  </div>
+                  <div class="field" data-field>
+                    <label class="field__label" for="rev-email">Почта <span>*</span></label>
+                    <input class="field__input" id="rev-email" name="email" type="email"
+                           required data-validate="email" aria-describedby="rev-email-err">
+                    <span class="field__error" id="rev-email-err" data-error></span>
+                  </div>
+                </div>
+                <div class="field" data-field>
+                  <label class="field__label" for="rev-text">Отзыв <span>*</span></label>
+                  <textarea class="field__textarea" id="rev-text" name="text" rows="4"
+                            required data-validate="message" aria-describedby="rev-text-err"
+                            placeholder="Что понравилось, а что нет — минимум 20 символов"></textarea>
+                  <span class="field__error" id="rev-text-err" data-error></span>
+                </div>
+                <button class="btn btn--primary" type="submit">Отправить отзыв</button>
+                <div class="form__status" data-form-status role="status"></div>
+                <p class="field__hint">
+                  Отзывы публикуются после проверки модератором. Демонстрационный режим:
+                  текст никуда не отправляется.
+                </p>
+              </form>
+            </div>
+
+            <div class="tabpanel" id="panel-delivery" role="tabpanel" aria-labelledby="tab-delivery"
+                 data-tab-panel="delivery" hidden>
+              <div class="grid grid--3">
+                <div class="delivery-card">
+                  <span class="delivery-card__icon">
+                    <svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-truck"></use></svg>
+                  </span>
+                  <h3 class="delivery-card__title">Курьером по Минску</h3>
+                  <p class="delivery-card__price">5,90 BYN</p>
+                  <p class="delivery-card__text">Бесплатно при заказе от 70 BYN. Доставка в день заказа.</p>
+                </div>
+                <div class="delivery-card">
+                  <span class="delivery-card__icon">
+                    <svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-pin"></use></svg>
+                  </span>
+                  <h3 class="delivery-card__title">Самовывоз</h3>
+                  <p class="delivery-card__price">Бесплатно</p>
+                  <p class="delivery-card__text">Шесть магазинов в Минске, заказ готов через 2 часа.</p>
+                </div>
+                <div class="delivery-card">
+                  <span class="delivery-card__icon">
+                    <svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-box"></use></svg>
+                  </span>
+                  <h3 class="delivery-card__title">По Беларуси</h3>
+                  <p class="delivery-card__price">от 8 BYN</p>
+                  <p class="delivery-card__text">Отправка в течение суток, доставка 1–2 дня.</p>
+                </div>
+              </div>
+              <p class="muted" style="margin-top:18px">
+                Подробные условия — на странице <a href="delivery.html">«Доставка и оплата»</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Похожие товары ============ -->
+        <section class="related" aria-labelledby="related-title">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">С этим часто берут</p>
+              <h2 class="section__title" id="related-title">Похожие товары</h2>
+            </div>
+            <a class="section__link" href="catalog.html">
+              Весь каталог
+              <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+            </a>
+          </div>
+          <div class="grid grid--4" data-related aria-live="polite"></div>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!--@footer-->
+
+  <script src="assets/libs/jquery-3.7.1.min.js"></script>
+  <script src="data/catalog-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
