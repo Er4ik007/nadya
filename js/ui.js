@@ -351,6 +351,18 @@ window.ZooShop = window.ZooShop || {};
   function bindImageFallback() {
     $(document).on('error', 'img', function () {
       var $img = $(this);
+      var src = $img.attr('src') || '';
+
+      // Дополнительный ракурс товара (…-2.jpg) необязателен:
+      // если файла нет, просто убираем миниатюру, а не рисуем заглушку
+      if (/-2\.(jpg|jpeg|png)$/i.test(src)) {
+        var $thumb = $img.closest('.gallery__thumb');
+        if ($thumb.length) {
+          $thumb.remove();
+          if (!$('.gallery__thumb').length) $('[data-gallery-thumbs]').addClass('is-hidden');
+        }
+        return;
+      }
 
       // Заглушка ставится один раз, чтобы не зациклить событие
       if ($img.data('fallback')) return;
