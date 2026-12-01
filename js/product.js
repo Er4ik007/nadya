@@ -151,7 +151,7 @@ window.ZooShop = window.ZooShop || {};
     var categoryTitle = Data.categoryTitle(product.category);
     var stock = Data.STOCK[product.stock] || Data.STOCK.in;
 
-    document.title = product.name + ' — купить в «ЗооМир»';
+    document.title = product.name + ' — купить в магазине';
 
     $('[data-category-link]').text(categoryTitle).attr(
       'href',

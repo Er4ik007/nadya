@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  products.xml — каталог товаров сети зоомагазинов «ЗооМир».
+  products.xml — каталог товаров сети зоомагазинов.
 
   Единственный источник данных о товарах: цены, наличие, характеристики,
   изображения. Страницы читают этот файл, разбирают его через DOMParser
@@ -322,7 +322,7 @@
       </specs>
     </product>
 
-    <product id="vet-catnip" category="vet" brand="ЗооМир" badge="new"
+    <product id="vet-catnip" category="vet" brand="Собственная марка" badge="new"
              price="6.50" old-price="" rating="4.2" reviews="28" stock="in" is-new="true">
       <name>Кот-трава в горшке, 100 г</name>
       <short>Свежая зелень для кошек: помогает выводить шерсть из желудка.</short>

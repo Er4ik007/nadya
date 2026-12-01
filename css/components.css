@@ -104,6 +104,17 @@
   color: var(--ink-400);
 }
 
+/* Заглушка на месте логотипа: пока знак не нарисован */
+.logo__mark--empty {
+  background: none;
+  border: 1.5px dashed var(--red-200);
+  box-shadow: none;
+}
+
+.footer .logo__mark--empty {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
 /* Поиск */
 .search {
   position: relative;
