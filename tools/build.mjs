@@ -50,15 +50,15 @@ await fs.writeFile(path.join(root, 'data', 'catalog-data.js'), dataJs, 'utf8');
 console.log(`  каталог: data/catalog-data.js (${dataJs.length} байт)`);
 
 
-/** Подсвечивает в меню пункт текущей страницы. */
+/** Подсвечивает кнопку «Каталог», когда открыта страница каталога или товара. */
 function withActiveNav(headerHtml, active) {
   if (!active) return headerHtml;
 
   return headerHtml.replace(
-    /class="nav__link([^"]*)" data-nav="([\w-]+)"/g,
+    /class="header__catalog([^"]*)" data-nav="([\w-]+)"/g,
     (whole, extra, name) =>
       name === active
-        ? `class="nav__link${extra} nav__link--active" data-nav="${name}" aria-current="page"`
+        ? `class="header__catalog${extra} is-active" data-nav="${name}" aria-current="page"`
         : whole
   );
 }

@@ -141,7 +141,8 @@
 
   .topbar__item { white-space: nowrap; }
 
-  .nav { display: none; }
+  /* Кнопка «Каталог» на телефоне скрыта: там навигация в бургере */
+  .header__catalog { display: none; }
 
   .burger { display: grid; }
 

@@ -247,7 +247,7 @@ button {
 
 /* --- Печать --- */
 @media print {
-  .header, .nav, .footer, .to-top, .drawer, .toasts, .modal { display: none !important; }
+  .header, .footer, .to-top, .drawer, .toasts, .modal { display: none !important; }
   body { background: #fff; }
   .section { padding-block: 12px; }
 }

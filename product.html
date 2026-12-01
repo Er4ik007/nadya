@@ -222,6 +222,11 @@
         <span class="logo__text">Название сети<small>зоомагазины</small></span>
       </a>
 
+      <a class="header__catalog is-active" data-nav="catalog" aria-current="page" href="catalog.html">
+        <svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-grid"></use></svg>
+        <span>Каталог</span>
+      </a>
+
       <form class="search" role="search" action="catalog.html" method="get" data-search>
         <label class="visually-hidden" for="search-input">Поиск по каталогу</label>
         <div class="search__field">
@@ -249,25 +254,6 @@
       </div>
     </div>
   </div>
-
-  <nav class="nav" aria-label="Каталог товаров">
-    <div class="container">
-      <ul class="nav__list">
-        <li class="nav__item"><a class="nav__link nav__link--active" data-nav="catalog" aria-current="page" href="catalog.html">Каталог</a></li>
-        <li class="nav__catalog" data-nav-group="catalog">
-          <div class="nav__catalog-inner">
-            <a class="nav__link" data-nav="cats" href="catalog.html?category=cats">Кошки</a>
-            <a class="nav__link" data-nav="dogs" href="catalog.html?category=dogs">Собаки</a>
-            <a class="nav__link" data-nav="rodents" href="catalog.html?category=rodents">Грызуны</a>
-            <a class="nav__link" data-nav="birds" href="catalog.html?category=birds">Птицы</a>
-            <a class="nav__link" data-nav="fish" href="catalog.html?category=fish">Рыбы</a>
-            <a class="nav__link" data-nav="reptiles" href="catalog.html?category=reptiles">Рептилии</a>
-            <a class="nav__link" data-nav="vet" href="catalog.html?category=vet">Ветаптека</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </nav>
 </header>
 
 <div class="drawer" id="drawer" data-drawer aria-hidden="true">

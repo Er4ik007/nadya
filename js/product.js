@@ -214,11 +214,6 @@ window.ZooShop = window.ZooShop || {};
     // Кнопки избранного на странице синхронизируются с хранилищем
     window.ZooShop.Cart.syncFavButtons();
 
-    // В меню подсвечивается раздел, к которому относится товар
-    if (window.ZooShop.UI && window.ZooShop.UI.syncNavCategory) {
-      window.ZooShop.UI.syncNavCategory(product.category);
-    }
-
     // Микроразметка товара для поисковых систем
     updateJsonLd(product);
   }

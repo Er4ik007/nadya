@@ -359,96 +359,6 @@ window.ZooShop = window.ZooShop || {};
   }
 
   /* ------------------------------------------------------------
-     Подсветка раздела каталога в верхнем меню
-
-     Статичный пункт «Каталог» подсвечивает сборщик, но выбранный
-     раздел (?category=cats) известен только в браузере — поэтому
-     активный пункт переставляется здесь.
-     ------------------------------------------------------------ */
-
-  UI.syncNavCategory = function (category) {
-    var $links = $('.nav__link[data-nav]');
-    if (!$links.length) return;
-
-    var current = category;
-    if (current === undefined || current === null) {
-      current = new URLSearchParams(window.location.search).get('category') || '';
-    }
-
-    $links.removeClass('nav__link--active').removeAttr('aria-current');
-
-    var $target = current ? $('.nav__link[data-nav="' + current + '"]') : $();
-    if (!$target.length) $target = $('.nav__link[data-nav="catalog"]');
-
-    $target.addClass('nav__link--active').attr('aria-current', 'page');
-  };
-
-  /* ------------------------------------------------------------
-     Выезд разделов каталога из пункта «Каталог»
-
-     Разделы свёрнуты везде, кроме страниц каталога и товара.
-     При переходе с другой страницы меню сначала раскрывается,
-     и только потом происходит переход — поэтому анимация видна
-     на обеих сторонах навигации. Обратный переход так же
-     «задвигает» разделы перед сменой страницы.
-     ------------------------------------------------------------ */
-
-  var NAV_DELAY = 260;
-
-  function reducedMotion() {
-    return window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function catalogNavIsOpen() {
-    return $('.nav__catalog').hasClass('is-open');
-  }
-
-  function setCatalogNav(open) {
-    var $wrap = $('.nav__catalog');
-    if (!$wrap.length) return;
-
-    $wrap.toggleClass('is-open', open);
-
-    // inert исключает свёрнутые пункты из порядка табуляции
-    var node = $wrap[0];
-    if (open) {
-      node.removeAttribute('inert');
-      node.removeAttribute('aria-hidden');
-    } else {
-      node.setAttribute('inert', '');
-      node.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  function onCatalogPage() {
-    return /(?:^|\/)(?:catalog|product)\.html$/.test(window.location.pathname);
-  }
-
-  // Ссылки, ведущие в каталог, раскрывают разделы перед переходом
-  $(document).on('click', 'a[href]', function (event) {
-    var href = $(this).attr('href') || '';
-
-    if (!href || href.charAt(0) === '#') return;
-    if (/^(https?:|mailto:|tel:|javascript:|data:)/.test(href)) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (event.which && event.which !== 1) return;
-    if (this.target && this.target !== '_self') return;
-    if (reducedMotion()) return;
-
-    var goesToCatalog = /(?:catalog|product)\.html/.test(href);
-    if (goesToCatalog === catalogNavIsOpen()) return;
-
-    event.preventDefault();
-    var url = this.href;
-    setCatalogNav(goesToCatalog);
-
-    window.setTimeout(function () {
-      window.location.href = url;
-    }, NAV_DELAY);
-  });
-
-  /* ------------------------------------------------------------
      Инициализация
      ------------------------------------------------------------ */
 
@@ -457,21 +367,6 @@ window.ZooShop = window.ZooShop || {};
     initCountdowns();
     initToTop();
     initReveal();
-    UI.syncNavCategory();
-
-    setCatalogNav(false);
-    if (onCatalogPage()) {
-      // Раскрываем в следующем кадре, чтобы сработал переход
-      window.requestAnimationFrame(function () {
-        window.setTimeout(function () { setCatalogNav(true); }, 40);
-      });
-    }
-
-    // Фильтры каталога меняют раздел без перезагрузки страницы
-    $(document).on('zoo:catalog-updated', function () {
-      var Catalog = window.ZooShop.Catalog;
-      UI.syncNavCategory(Catalog && Catalog.state ? Catalog.state.category : '');
-    });
 
     // Плавная прокрутка к якорям внутри страницы
     $(document).on('click', 'a[href^="#"]:not([href="#"])', function (event) {
