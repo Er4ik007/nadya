@@ -266,7 +266,6 @@
 
 /* Кнопка «Каталог» в шапке */
 .header__catalog {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -288,23 +287,6 @@
 
 .header__catalog svg { color: var(--red-600); }
 
-/* Подчёркивание появляется только внутри каталога */
-.header__catalog::after {
-  content: "";
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 8px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--red-600);
-  opacity: 0;
-  transform: scaleX(0.3);
-  transform-origin: left center;
-  transition: opacity var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
-}
-
 .header__catalog:hover {
   border-color: var(--red-200);
   background: var(--bg-alt);
@@ -315,11 +297,6 @@
   border-color: var(--red-200);
   background: var(--red-50);
   color: var(--red-700);
-}
-
-.header__catalog.is-active::after {
-  opacity: 1;
-  transform: none;
 }
 
 /* Мобильное меню */
