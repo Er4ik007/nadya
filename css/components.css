@@ -311,6 +311,35 @@
 
 .nav__link svg { color: var(--red-500); }
 
+/* Разделы каталога: выезжают из пункта «Каталог» вправо */
+.nav__catalog {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition: grid-template-columns var(--dur-slow) var(--ease),
+              opacity var(--dur) var(--ease);
+}
+
+.nav__catalog.is-open {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.nav__catalog-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 26px);
+  min-width: 0;
+  overflow: hidden;
+  transform: translateX(-10px);
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.nav__catalog.is-open .nav__catalog-inner { transform: none; }
+
+/* Пока разделы свёрнуты, они не должны получать фокус с клавиатуры */
+.nav__catalog[inert] { pointer-events: none; }
+
 /* Мобильное меню */
 .drawer {
   position: fixed;
