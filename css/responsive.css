@@ -130,6 +130,18 @@
 @media (max-width: 767px) {
   .topbar__group--links { display: none; }
 
+  /* Верхняя панель на узком экране прокручивается, а не растягивает страницу */
+  .topbar__inner {
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .topbar__inner::-webkit-scrollbar { display: none; }
+
+  .topbar__item { white-space: nowrap; }
+
   .nav { display: none; }
 
   .burger { display: grid; }
@@ -232,6 +244,16 @@
     --gap: 12px;
   }
 
+  /* Иконки в шапке без подписей — так они гарантированно помещаются */
+  .icon-btn > span:not(.icon-btn__badge) { display: none; }
+
+  .icon-btn {
+    min-width: 44px;
+    padding: 8px;
+  }
+
+  .icon-btn__badge { right: 2px; }
+
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .catalog-grid--list .product-card { grid-template-columns: 1fr; }
@@ -260,6 +282,11 @@
   .subscribe__form .btn { width: 100%; }
 
   .promo-banner__actions .btn { width: 100%; }
+
+  /* Кнопки на первом экране — на всю ширину, чтобы не «плясали» */
+  .hero__actions { flex-direction: column; align-items: stretch; }
+
+  .hero__actions .btn { width: 100%; }
 
   .product-info__buy { gap: 8px; }
 
