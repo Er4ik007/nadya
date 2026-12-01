@@ -1190,6 +1190,7 @@
 }
 
 .toolbar__count {
+  margin: 0;
   font-size: var(--fs-sm);
   color: var(--ink-500);
 }
@@ -1233,25 +1234,6 @@
   transform: translateY(-2px) rotate(45deg);
   pointer-events: none;
 }
-
-.view-switch {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--line-200);
-  border-radius: var(--r-pill);
-  background: #fff;
-}
-
-.view-switch__btn {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-pill);
-  color: var(--ink-400);
-}
-
-.view-switch__btn.is-active { background: var(--red-50); color: var(--red-700); }
 
 /* Чипсы активных фильтров */
 .chips {

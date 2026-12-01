@@ -184,8 +184,6 @@ window.ZooShop = window.ZooShop || {};
       'Показано ' + visible.length + ' из ' + list.length
     );
 
-    $grid.toggleClass('catalog-grid--list', state.view === 'list');
-
     // Новые кнопки «в избранное» должны получить актуальное состояние
     if (window.ZooShop.Cart && window.ZooShop.Cart.syncFavButtons) {
       window.ZooShop.Cart.syncFavButtons();
@@ -301,11 +299,6 @@ window.ZooShop = window.ZooShop || {};
     $('[data-filter-stock]').prop('checked', state.onlyStock);
     $('[data-filter-sale]').prop('checked', state.onlySale);
     $('[data-sort]').val(state.sort);
-
-    $('[data-view]').each(function () {
-      var active = $(this).data('view') === state.view;
-      $(this).toggleClass('is-active', active).attr('aria-pressed', String(active));
-    });
   }
 
   /* ------------------------------------------------------------
@@ -365,11 +358,6 @@ window.ZooShop = window.ZooShop || {};
 
   $(document).on('change', '[data-sort]', function () {
     state.sort = this.value;
-    apply();
-  });
-
-  $(document).on('click', '[data-view]', function () {
-    state.view = $(this).data('view');
     apply();
   });
 

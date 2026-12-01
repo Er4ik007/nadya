@@ -175,15 +175,6 @@
   gap: var(--gap);
 }
 
-.catalog-grid--list { grid-template-columns: 1fr; }
-
-.catalog-grid--list .product-card {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-}
-
-.catalog-grid--list .product-card__media { aspect-ratio: auto; height: 100%; }
-
 .catalog-empty { margin-top: 8px; }
 
 /* ------------------------------------------------------------

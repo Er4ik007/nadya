@@ -112,10 +112,6 @@
 
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .catalog-grid--list .product-card {
-    grid-template-columns: 160px minmax(0, 1fr);
-  }
-
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .promo-wide { grid-template-columns: 1fr; }
@@ -255,10 +251,6 @@
   .icon-btn__badge { right: 2px; }
 
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .catalog-grid--list .product-card { grid-template-columns: 1fr; }
-
-  .catalog-grid--list .product-card__media { aspect-ratio: 4 / 3; }
 
   .product-card__body { padding: 10px 12px 14px; }
 
