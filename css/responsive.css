@@ -32,7 +32,6 @@
   .hero__inner { grid-template-columns: 1fr; gap: 32px; }
   .hero__figure { order: -1; max-width: 640px; }
   .hero__image { aspect-ratio: 16 / 10; }
-  .hero__badge { left: 12px; bottom: 12px; }
 
   .product-layout { grid-template-columns: 1fr; }
   .about-story { grid-template-columns: 1fr; }
