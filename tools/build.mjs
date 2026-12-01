@@ -63,6 +63,19 @@ function withActiveNav(headerHtml, active) {
   );
 }
 
+/**
+ * Разделы каталога (Кошки, Собаки, …) показываются только внутри каталога:
+ * на остальных страницах верхнее меню состоит из «Каталог» и «Акции».
+ */
+function withCatalogSections(headerHtml, active) {
+  if (active === 'catalog') return headerHtml;
+
+  return headerHtml.replace(
+    /^[ \t]*<li class="nav__item" data-nav-group="catalog">.*?<\/li>[ \t]*\r?\n/gm,
+    ''
+  );
+}
+
 let pages;
 
 try {
@@ -84,7 +97,7 @@ for (const page of pages) {
 
   const html = source
     .replace('<!--@sprite-->', sprite)
-    .replace(/<!--@header:[\w-]+-->/, withActiveNav(header, active))
+    .replace(/<!--@header:[\w-]+-->/, withActiveNav(withCatalogSections(header, active), active))
     .replace('<!--@footer-->', footer)
     .replaceAll('<!--@year-->', year);
 

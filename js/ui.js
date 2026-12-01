@@ -359,6 +359,31 @@ window.ZooShop = window.ZooShop || {};
   }
 
   /* ------------------------------------------------------------
+     Подсветка раздела каталога в верхнем меню
+
+     Статичный пункт «Каталог» подсвечивает сборщик, но выбранный
+     раздел (?category=cats) известен только в браузере — поэтому
+     активный пункт переставляется здесь.
+     ------------------------------------------------------------ */
+
+  UI.syncNavCategory = function (category) {
+    var $links = $('.nav__link[data-nav]');
+    if (!$links.length) return;
+
+    var current = category;
+    if (current === undefined || current === null) {
+      current = new URLSearchParams(window.location.search).get('category') || '';
+    }
+
+    $links.removeClass('nav__link--active').removeAttr('aria-current');
+
+    var $target = current ? $('.nav__link[data-nav="' + current + '"]') : $();
+    if (!$target.length) $target = $('.nav__link[data-nav="catalog"]');
+
+    $target.addClass('nav__link--active').attr('aria-current', 'page');
+  };
+
+  /* ------------------------------------------------------------
      Инициализация
      ------------------------------------------------------------ */
 
@@ -367,6 +392,13 @@ window.ZooShop = window.ZooShop || {};
     initCountdowns();
     initToTop();
     initReveal();
+    UI.syncNavCategory();
+
+    // Фильтры каталога меняют раздел без перезагрузки страницы
+    $(document).on('zoo:catalog-updated', function () {
+      var Catalog = window.ZooShop.Catalog;
+      UI.syncNavCategory(Catalog && Catalog.state ? Catalog.state.category : '');
+    });
 
     // Плавная прокрутка к якорям внутри страницы
     $(document).on('click', 'a[href^="#"]:not([href="#"])', function (event) {
