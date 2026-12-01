@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Фотография товара готовится">
+  <rect width="800" height="600" fill="#FBF3EF"/>
+  <g fill="none" stroke="#E1C9BE" stroke-width="3">
+    <circle cx="400" cy="250" r="92"/>
+  </g>
+  <g fill="none" stroke="#D9A566" stroke-width="9" stroke-linecap="round">
+    <circle cx="400" cy="256" r="46"/>
+    <circle cx="352" cy="204" r="21"/>
+    <circle cx="448" cy="204" r="21"/>
+    <circle cx="330" cy="262" r="17"/>
+    <circle cx="470" cy="262" r="17"/>
+  </g>
+  <text x="400" y="392" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+        font-size="26" fill="#8C7A75">Фотография товара</text>
+  <text x="400" y="428" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+        font-size="20" fill="#B39F99">загружается из каталога</text>
+</svg>
